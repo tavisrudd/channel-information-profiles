@@ -1,5 +1,5 @@
 {
-  "content_sha256": "88bd74123cf3dc048a76325c62cc6043c4e2bfd3da4e1fa193285d4c2b077383",
+  "content_sha256": "4e69262ae3925c4e1b64ce0af536e54a3b992a8872d60c60560fe907b2a81faf",
   "excluded_path_count": 0,
   "excluded_release_outputs": [],
   "excluded_symlinks": [],
@@ -21,13 +21,13 @@
       "source_blob": null
     },
     {
-      "bytes": 1435,
+      "bytes": 1552,
       "mode": "100644",
       "path": ".zenodo.json",
       "rewrites": [],
       "role": "verification",
-      "sha256": "3460c5936174bd12aedc7a188c69bce0a2eaf96f3ee0e11cfd242439c2411158",
-      "source_blob": "97e1072d4fe4cc0ded60677d481176d88b5d5b12"
+      "sha256": "4c1e517da13064b6890dee51601099c2d459e240edd2a529ebb62a4b23e86800",
+      "source_blob": "7e4aaa6a77f47cb30f78a72bfdd89acd8d9c12b8"
     },
     {
       "bytes": 470,
@@ -52,17 +52,17 @@
       "mode": "100644",
       "path": "PROVENANCE.md",
       "role": "provenance",
-      "sha256": "beed66340c48e8f8ed3dfb58dfa9b9b2172cbc65285463e3a777f09dd86588cf",
+      "sha256": "41c268778faea451e06a282c29dce083fc5d41d509cb7c248a0feadbb4058c5d",
       "source_blob": null
     },
     {
-      "bytes": 2767,
+      "bytes": 2937,
       "mode": "100644",
       "path": "README.md",
       "rewrites": [],
       "role": "support",
-      "sha256": "dbf912dc6e02ea026cc593a55b34fbcc8fe500fbc83372730c998f7ec0edbfec",
-      "source_blob": "84b9ef26ccfcc8a4d75e320bfd6d05b007ab5831"
+      "sha256": "228ee6406d245f74f1658e2ae5c4da79076bcc9a174db664dffe2a428053bd31",
+      "source_blob": "e6ce9035daa5c5de3c36cb456851ffff61249313"
     },
     {
       "bytes": 12649,
@@ -92,31 +92,31 @@
       "source_blob": "8711b91b77388d7590fab1efb3eed942044aca50"
     },
     {
-      "bytes": 351589,
+      "bytes": 373922,
       "mode": "100644",
       "path": "main.pdf",
       "rewrites": [],
       "role": "release-output",
-      "sha256": "59c61b44b323c3698a9058bfd98c0c8463a8a8135a00f12a56217190edb6b277",
-      "source_blob": "533fcce0d20c0b990636d49713703bdb1f4718da"
+      "sha256": "e5f7bd8bdd30310dd1508e83e906b3676489f353af996ee31fb00ccdc5eb274e",
+      "source_blob": "3b3b32b18f9f8ddc3a079a72a9a35766bab623fd"
     },
     {
-      "bytes": 24867,
+      "bytes": 36911,
       "mode": "100644",
       "path": "main.tex",
       "rewrites": [],
       "role": "manuscript-source",
-      "sha256": "e0c28d85853f75c836d506d586ebb7f94d135e901b4a34f44be16d9e09040a63",
-      "source_blob": "67e33806c7b6b5c6b948e6c79048bb4cee78dc59"
+      "sha256": "d4794fdffd3d232c57de095f29501a7a4423dcf913f05a378a691dcebba2f219",
+      "source_blob": "0b9194954035b97d95bf8f66db964611cc6e718a"
     },
     {
-      "bytes": 11492,
+      "bytes": 11525,
       "mode": "100644",
       "path": "rank.tex",
       "rewrites": [],
       "role": "manuscript-source",
-      "sha256": "a0120992cc0389033c2eea4214b9654500f7e3bc6c559460d3dc1f722fbc3651",
-      "source_blob": "d38eb5129bb2059590b2163546d0815a79aea501"
+      "sha256": "e9eeb89de2cf2d8512911e7bf78dd9f3121a44fad43f9ddf5d58b973b346fe03",
+      "source_blob": "046b45c54ed144971a26e1e0bc8b36ca5566811a"
     }
   ],
   "github": "tavisrudd/channel-information-profiles",
