@@ -13,6 +13,7 @@ pdftitle={Which Information Profiles Can Finite Channels Realize?}]{hyperref}
 \theoremstyle{definition}
 \newtheorem{example}[theorem]{Example}
 \newtheorem{remark}[theorem]{Remark}
+\input{reader-annotations}
 \title{Which Information Profiles Can Finite Channels Realize?}
 \author{Tavis Rudd}
 \date{December 2026}
@@ -36,7 +37,8 @@ Even for four input letters and binary outputs, the shortest witness
 can grow exponentially in the bit length of the channel description.
 \end{abstract}
 
-\section{One input law for several observations}
+\section{One input law for several observations}\label{sec:1}
+\ReaderPlate{1}%
 Take two independent fair bits as one input letter. Observe
 the first bit, the second bit and their parity. On two sides of a cut,
 one can share the parity while keeping each individual bit independent
@@ -69,11 +71,12 @@ coordinates fixed, given by
               x_A\le x_B\text{ whenever }A\le B\}.
 \]
 
-\begin{theorem}\label{thm:profiles}
+\begin{theorem}[Closure and relative interior of the profiles]\label{thm:profiles}\uses{eq:profile, sec:1}
 The closure of the information profiles is $P$. Every point of the
 relative interior of $P$ is a profile. If all observations are
 deterministic, every point of $P$ is a profile.
-\end{theorem}
+\end{theorem}\uses{sec:order, sec:share, lem:pair}
+\ReaderPlate{2}%
 
 The question is simultaneous. Even if each observation can retain
 a prescribed fraction on its own, the input laws realizing those
@@ -131,6 +134,7 @@ The comparison between negligible leakage and exact independence
 will matter even for two observations.
 
 \section{Realizing the order polytope}\label{sec:order}
+\ReaderFocus{sec:share}%
 First, $x\in P$. Replace the channel $A$ by $B\ge A$ at one
 position, keeping the observation of the opposite word as auxiliary.
 Condition on all the other observations on the side being changed.
@@ -140,14 +144,14 @@ under each conditional law, since the noise at that position is
 fresh. Repeat on both sides. In particular equivalent channels
 always give the same coordinate.
 
-\subsection{Separating a pair}
+\subsection{Separating a pair}\label{sec:2.1}
 Csisz\'ar and K\"orner \cite[Corollary~3]{CK} identified $A\not\le B$
 as the condition for positive secrecy capacity with receiver $A$ and
 eavesdropper $B$. We need only one bit, with a total variation bound
 that holds as its prior varies. We give the argument using channel
 resolvability as in Bloch and Laneman \cite{BL}.
 
-\begin{lemma}\label{lem:pair}
+\begin{lemma}[Encoding a bit for one channel against another]\label{lem:pair}\uses{sec:1}
 If $A\not\le B$, a randomized encoder of a bit can make both conditional
 decoding errors at $A$ and the total variation distance between the
 two laws at $B$ arbitrarily small simultaneously.
@@ -183,6 +187,7 @@ distances.
 \end{proof}
 
 \subsection{From a pair to an upper set}\label{sec:share}
+\ReaderPlate{3}%
 For several receivers and one eavesdropper, Agentic Information Theory
 \cite[Claims~1--2]{AIT} reports that positive secrecy capacity for each
 pair suffices for positive common secrecy capacity under weak secrecy.
@@ -236,7 +241,7 @@ decodes exactly. Thus we may always take $J=H(S)$ for a single
 secret. In the fully deterministic case use the exact letter
 pairs throughout.
 
-\subsection{Hitting an interior point}
+\subsection{Hitting an interior point}\label{sec:2.3}
 \begin{proof}[Proof of Theorem~\ref{thm:profiles}]
 For $x\in P$ the level sets $\{A:x_A\ge t\}$, $0<t\le1$, are
 upper sets of the prescribed type. The length of the interval
@@ -263,14 +268,14 @@ than its radius, $x\mapsto y+x-F(x)$ maps the ball into itself.
 Brouwer's fixed point theorem gives $F(x)=y$.
 \end{proof}
 
-\subsection{A sharp test for splitting a block}
+\subsection{A sharp test for splitting a block}\label{sec:2.4}
 For real coefficients $a_A$ consider the objective
 $\sum_A a_A H(A(X^n))$ plus the expected sum of any fixed per-letter
 reward. Replacing the input law across a cut by the product of its two
 block marginals preserves the reward. The gain in the entropy objective
 is $J\sum_A a_Ax_A$.
 
-\begin{corollary}\label{cor:cut}
+\begin{corollary}[Smallest gain over dependent cuts]\label{cor:cut}\uses{eq:profile, sec:2.4}
 The infimum gain per bit of input mutual information over all dependent
 cuts is
 \[
@@ -279,7 +284,8 @@ cuts is
 \]
 If the minimum is nonnegative, the maximum objective at length $n$
 is $n$ times its one-letter maximum.
-\end{corollary}
+\end{corollary}\uses{thm:profiles, sec:2.3, sec:2.4}
+\ReaderPlate{4}%
 \begin{proof}
 The level decomposition gives the lower bound. Theorem~\ref{thm:profiles}
 approximates each indicator. In the nonnegative case split successively
@@ -316,13 +322,14 @@ admissible source side, with cost differing from its weight by a
 constant.
 
 \section{Exact zeros and ones}\label{sec:ends}
+\ReaderFocus{sec:share}%
 Two input letters \emph{overlap at $A$} when their output rows have
 a common point of positive probability. Write $D(A,B)$ if two input
 laws on words of the same finite positive length give disjoint output
 supports at $A$ and identical output laws at $B$. Such laws encode
 a bit with exact recovery and exact privacy.
 
-\begin{theorem}\label{thm:ends}
+\begin{theorem}[Tests for coordinates equal to zero or one]\label{thm:ends}\uses{sec:1, sec:ends}
 For $x\in P$ the following tests are necessary for finite realization.
 They suffice if no two distinct comparable classes have the same
 value strictly between zero and one.
@@ -398,17 +405,18 @@ continuous approximations map the face with the prescribed endpoints
 into itself, with $J=1$ by the identity row. All comparisons among
 distinct intermediate classes are strict whenever the classes are
 comparable. The target therefore lies in the relative interior of
-this face. Apply the same ball argument within its affine hull.
+this face. Apply the same ball argument within its affine hull.\proves{thm:ends}\uses{thm:profiles, lem:pair, sec:share}
 \end{proof}
 
 \section{When two observations tie}\label{sec:ties}
+\ReaderFocus{thm:local}%
 
 Fix $A\le B$. There are two different questions. For a given input
 law, how can we tell whether the two observations retain the same
 information? If we can choose the law and the block lengths, which
 common values can we realize?
 
-\subsection{Testing a given law}
+\subsection{Testing a given law}\label{sec:4.1}
 
 To simulate a channel $N$ from $M$ is to find a stochastic matrix
 $K$ with $MK=N$. Channels that can simulate each other are
@@ -417,11 +425,11 @@ decision problem about their input. For our application the input
 to such a decision problem will itself be an observation on the
 opposite side of the cut.
 
-\begin{lemma}\label{lem:prior}
+\begin{lemma}[Equal information at one prior]\label{lem:prior}\uses{sec:1, sec:4.1}
 Let $M\le N$ be channels on a finite state space. If they give the
 same mutual information about the state at one prior of full support,
 they are Blackwell equivalent.
-\end{lemma}
+\end{lemma}\uses{sec:2.4}\ReaderCites{Nasser}
 \begin{proof}
 The difference $f(r)=I_r(X;N(X))-I_r(X;M(X))$ is nonnegative.
 It is concave by the less noisy order, since it differs from
@@ -454,7 +462,7 @@ Write $Q_{CD}$ for the joint probability table of $C(Y),D(Z)$,
 with rows indexed by the left output. In particular $Q_{AB}$ and
 $Q_{BA}$ use a different observation on each side.
 
-\begin{theorem}[Local simulation]\label{thm:local}
+\begin{theorem}[Local simulation]\label{thm:local}\uses{eq:profile, sec:1, sec:4.1}
 For a fixed input law and $A\le B$ the following are equivalent.
 \begin{enumerate}
 \item $x_A=x_B$.
@@ -467,7 +475,8 @@ For a fixed input law and $A\le B$ the following are equivalent.
       other by processing each side separately with independent
       randomness.
 \end{enumerate}
-\end{theorem}
+\end{theorem}\uses{lem:prior, sec:order}
+\ReaderPlate{5}%
 \begin{proof}
 At a tie all four tables have the same mutual information by the
 order. Take $B(Z)$ as state, restricted to its support. Draw $Y$
@@ -499,7 +508,7 @@ fair bits, $Y=(U,V,0)$ and $Z=(U,0,V)$. Let $A$ keep the first entry
 and $B$ the first two. Both fractions are $1/2$, but from $A(Y)$
 alone one cannot reproduce $B(Y)$ jointly with the raw $Z$.
 
-\subsection{Prescribing the common value}
+\subsection{Prescribing the common value}\label{sec:4.2}
 
 Let a fair sign $S$ select an input letter $X$ from law $p$ or $q$.
 Call the pair $p,q$ \emph{admissible} if a single stochastic matrix
@@ -512,7 +521,7 @@ gives equal information about $S$ by Jensen equality, so
 Lemma~\ref{lem:prior} gives $K$. Conversely the simulation and the
 order give equality for every prior on $S$.
 
-\begin{theorem}[Prescribed ties]\label{thm:ties}
+\begin{theorem}[Prescribed ties]\label{thm:ties}\uses{eq:profile, sec:1, sec:ends, sec:4.2}
 Let $A\le B$. The following two tests are necessary and sufficient
 to realize $x_A=x_B=s$ for any specified $0<s<1$.
 \begin{enumerate}
@@ -522,7 +531,8 @@ to realize $x_A=x_B=s$ for any specified $0<s<1$.
 \end{enumerate}
 The pairs may differ. If one interior value occurs, every interior
 value occurs, with any prescribed $J>0$.
-\end{theorem}
+\end{theorem}\uses{lem:prior, sec:4.2, sec:order}
+\ReaderPlate{6}%
 
 For rational tables these are feasibility tests over the reals
 with constraints of degree at most two. The first asks whether
@@ -663,11 +673,11 @@ monotonicity. Information adds, so $J=T$ throughout. The common
 observed total moves continuously from below $sT$ to above $sT$.
 \end{proof}
 
-\begin{corollary}\label{cor:two}
+\begin{corollary}[Characterization of profiles for two channels]\label{cor:two}\uses{thm:ends, thm:ties, sec:1}
 For two channels, Theorems~\ref{thm:ends} and~\ref{thm:ties}
 characterize all finite profiles in $P$. Every attainable profile
 can be realized with any prescribed $J>0$.
-\end{corollary}
+\end{corollary}\uses{thm:ends, thm:ties, thm:profiles, sec:2.3}
 \begin{proof}
 The only case left by Theorem~\ref{thm:ends} is an interior tie
 between distinct comparable classes. For the other cases, to set
@@ -678,11 +688,11 @@ arbitrarily small even after division by $T$. The same fixed point
 argument applies.
 \end{proof}
 
-\begin{corollary}\label{cor:binary-input}
+\begin{corollary}[Ties on a binary input alphabet]\label{cor:binary-input}\uses{sec:1, sec:4.1}
 On a binary input alphabet, if $A\le B$ and $A$ is nonconstant,
 then either the channels are Blackwell equivalent or $x_A<x_B$
 at every finite cut.
-\end{corollary}
+\end{corollary}\uses{thm:ties, lem:prior}
 \begin{proof}
 The two distinct rows of $A$ are linearly independent, so the
 tensor channels reflect independence and $x_A>0$. A tie would give

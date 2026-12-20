@@ -1,4 +1,5 @@
 \section{When the private observation has rank two}\label{sec:rank-two}
+\ReaderFocus{thm:binary}%
 
 Suppose the rows of $B$ are distinct and have linear rank two.
 They lie on a line, since they have mass one. We identify each letter
@@ -6,7 +7,7 @@ with the affine coordinate of its row. Call two words separated if at
 some position their letters form an edge of $\overline G$, where $G$
 joins letters whose $A$-supports overlap.
 
-\begin{theorem}\label{thm:rank-two}
+\begin{theorem}[Failure criterion for rank-two observations]\label{thm:rank-two}\uses{sec:ends, sec:rank-two}
 Under these assumptions, let $v$ have at least two neighbors in $\overline G$.
 Then $D(A,B)$ fails exactly when $v$ is an endpoint of the convex hull
 of the rows of $B$ and every edge of $\overline G$ meets $v$.
@@ -118,11 +119,12 @@ the second term of $m_0$ as $n$ grows. Thus $m_1/m_0$ tends to infinity.
 As before, place mass $m_0/(1-a/b)$ on words with one $a$ in a uniform
 tail position and zeros elsewhere. Their extra mass fits when
 $m_1/m_0\ge a/(b-a)$. Fill the remainder with words containing $b$.
-This gives $W_0$ and completes the construction.
+This gives $W_0$ and completes the construction.\proves{thm:rank-two}\uses{lem:mix}
 \end{proof}
 
 \appendix
 \section{Generic signed separation}\label{app:signed}
+\ReaderFocus{thm:binary}%
 
 Allow each of the two input distributions in $D(A,B)$ to have signed
 real weights summing to one. Keep the separation requirement on their
@@ -138,12 +140,12 @@ coordinates, including the interior of a product of $r$-output
 simplices. The exceptions lie in a countable union of zero sets of
 nonzero polynomials.
 
-\begin{theorem}\label{thm:signed}
+\begin{theorem}[Biclique criterion for signed inputs]\label{thm:signed}\uses{sec:ends, sec:rank-two, app:signed}
 For generic rows, signed separation at some finite length is equivalent
 to a biclique in $\overline G$ with $|X|+|Y|>r$. In that case one use suffices.
 Otherwise at every length the two spans of $B$-output rows for any
 two separated word sets intersect only at zero.
-\end{theorem}
+\end{theorem}\ReaderCites{LSS}
 
 For the obstruction, we will replace the real rows by complex vectors
 orthogonal on $\overline G$ while preserving the ranks of every family of word
