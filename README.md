@@ -68,9 +68,9 @@ Can two observers agree at exactly one third of a shared bit? [Information profi
 
 ## Build
 
-From this directory run `nix develop .#manuscript --command make check` to rebuild in a temporary directory and compare the PDF byte for byte. Run `nix develop .#manuscript --command make pdf` to regenerate it.
+From this directory run `nix develop path:./toolchain#manuscript --command make check` to rebuild in a temporary directory and compare the PDF byte for byte. Run `nix develop path:./toolchain#manuscript --command make pdf` to regenerate it.
 
-Run `nix develop .#manuscript --command make guide` to update the guide and its page images. The same `make check` command also rebuilds and compares them in isolation.
+Run `nix develop path:./toolchain#manuscript --command make guide` to update the guide and its page images. The same `make check` command also rebuilds and compares them in isolation.
 
 ## AI assistance
 
